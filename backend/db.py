@@ -119,6 +119,109 @@ CREATE TABLE IF NOT EXISTS audit_log (
     detail TEXT,
     created_at TEXT NOT NULL
 );
+
+-- ===== drydock-06：工单未闭环禁降级闸 =====
+-- 坞检快照表：闭环依赖闸键交此表，闸口每次决策回刷 live 工单状态；
+-- 未闭环拒回刷计数 reject_refresh_count 留痕。
+CREATE TABLE IF NOT EXISTS dd06_closure_snapshots (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    gate_key TEXT NOT NULL UNIQUE,
+    ship_id INTEGER NOT NULL REFERENCES ships(id),
+    wo_id INTEGER REFERENCES repair_work_orders(id),
+    wo_no TEXT NOT NULL,
+    defect_id INTEGER REFERENCES defect_grades(id),
+    closure_field TEXT NOT NULL DEFAULT 'closed_at',
+    closure_state TEXT NOT NULL,
+    is_closed INTEGER NOT NULL DEFAULT 0,
+    light TEXT NOT NULL DEFAULT 'grey',
+    snapshot_source TEXT NOT NULL DEFAULT 'dock-inspection-snapshot',
+    snapshot_at TEXT NOT NULL,
+    refresh_count INTEGER NOT NULL DEFAULT 0,
+    reject_refresh_count INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+-- 可降级正式集合：只有闭环依赖满足后，降级写口才落此轨。
+CREATE TABLE IF NOT EXISTS dd06_formal_downgrades (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    gate_key TEXT NOT NULL,
+    downgrade_no TEXT NOT NULL UNIQUE,
+    fingerprint TEXT NOT NULL UNIQUE,
+    ship_id INTEGER NOT NULL REFERENCES ships(id),
+    defect_id INTEGER REFERENCES defect_grades(id),
+    wo_id INTEGER REFERENCES repair_work_orders(id),
+    wo_no TEXT,
+    defect_code TEXT,
+    from_grade TEXT NOT NULL,
+    to_grade TEXT NOT NULL,
+    transition TEXT NOT NULL,
+    release_set TEXT NOT NULL DEFAULT '可降级正式集合',
+    edge TEXT NOT NULL DEFAULT 'formal',
+    closure_state TEXT NOT NULL DEFAULT '已闭环',
+    closed_evidence TEXT,
+    status TEXT NOT NULL DEFAULT '正式降级',
+    actor TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+-- 适航旁路账册（影轨一）：未闭环偷降尝试的账册留痕，恒 releasable=0。
+CREATE TABLE IF NOT EXISTS dd06_bypass_ledger (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ledger_no TEXT NOT NULL UNIQUE,
+    attempt_ref TEXT NOT NULL,
+    gate_key TEXT NOT NULL,
+    ship_id INTEGER NOT NULL,
+    defect_id INTEGER,
+    wo_id INTEGER,
+    wo_no TEXT,
+    defect_code TEXT,
+    from_grade TEXT NOT NULL,
+    to_grade TEXT NOT NULL,
+    transition TEXT NOT NULL,
+    track TEXT NOT NULL DEFAULT '适航旁路账册',
+    verdict TEXT NOT NULL DEFAULT '拦截-工单未闭环',
+    releasable INTEGER NOT NULL DEFAULT 0,
+    actor TEXT NOT NULL,
+    detail TEXT,
+    created_at TEXT NOT NULL,
+    reconciled INTEGER NOT NULL DEFAULT 0
+);
+
+-- 旁路降级指纹集（影轨二）：与账册同事务双写两轨，供总览改读。
+CREATE TABLE IF NOT EXISTS dd06_bypass_fingerprints (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    fingerprint TEXT NOT NULL UNIQUE,
+    attempt_ref TEXT NOT NULL,
+    gate_key TEXT NOT NULL,
+    ledger_id INTEGER NOT NULL REFERENCES dd06_bypass_ledger(id),
+    ship_id INTEGER NOT NULL,
+    defect_code TEXT,
+    wo_no TEXT,
+    grade_transition TEXT NOT NULL,
+    set_name TEXT NOT NULL DEFAULT '旁路降级指纹集',
+    is_fake_green INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL
+);
+
+-- 影子对账-06 运行留痕。
+CREATE TABLE IF NOT EXISTS dd06_reconcile_runs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_key TEXT NOT NULL,
+    signature TEXT NOT NULL,
+    ok INTEGER NOT NULL,
+    result TEXT NOT NULL,
+    formal_count INTEGER NOT NULL DEFAULT 0,
+    shadow_count INTEGER NOT NULL DEFAULT 0,
+    fake_green_count INTEGER NOT NULL DEFAULT 0,
+    detail_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_dd06_snap_gate ON dd06_closure_snapshots(gate_key);
+CREATE INDEX IF NOT EXISTS idx_dd06_formal_gate ON dd06_formal_downgrades(gate_key);
+CREATE INDEX IF NOT EXISTS idx_dd06_ledger_gate ON dd06_bypass_ledger(gate_key);
+CREATE INDEX IF NOT EXISTS idx_dd06_fp_gate ON dd06_bypass_fingerprints(gate_key);
 """
 
 
@@ -133,9 +236,11 @@ def row_to_dict(row: sqlite3.Row) -> dict[str, Any]:
 @contextmanager
 def connect() -> Iterator[sqlite3.Connection]:
     ensure_data_dir()
-    conn = sqlite3.connect(str(DB_PATH))
+    conn = sqlite3.connect(str(DB_PATH), timeout=15.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    # 关单/降级同窗并发时，写锁等待而非立刻 database is locked。
+    conn.execute("PRAGMA busy_timeout = 10000")
     try:
         yield conn
         conn.commit()

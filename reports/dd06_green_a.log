@@ -1,0 +1,11 @@
+test_00_fixture_key_and_bone_signature_are_pinned (__main__.FailureAFixtureRedThenGate.test_00_fixture_key_and_bone_signature_are_pinned) ... ok
+test_01_fixture_yuanhang18_unclosed_wo_exists (__main__.FailureAFixtureRedThenGate.test_01_fixture_yuanhang18_unclosed_wo_exists) ... ok
+test_02_unclosed_downgrade_is_blocked_formal_write_must_not_land (__main__.FailureAFixtureRedThenGate.test_02_unclosed_downgrade_is_blocked_formal_write_must_not_land) ... ok
+test_03_blocked_attempt_double_writes_bypass_two_tracks_same_txn (__main__.FailureAFixtureRedThenGate.test_03_blocked_attempt_double_writes_bypass_two_tracks_same_txn) ... ok
+test_04_closure_light_red_then_green_after_close_and_grey_missing (__main__.FailureAFixtureRedThenGate.test_04_closure_light_red_then_green_after_close_and_grey_missing) ... ok
+test_05_after_closure_downgrade_formal_edge_succeeds (__main__.FailureAFixtureRedThenGate.test_05_after_closure_downgrade_formal_edge_succeeds) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.380s
+
+OK

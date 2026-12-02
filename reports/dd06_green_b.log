@@ -1,0 +1,10 @@
+test_01_reconcile_keys_and_clean_state (__main__.FailureBShadowReconcileFakeGreen.test_01_reconcile_keys_and_clean_state) ... ok
+test_02_formal_and_shadow_sets_are_disjoint_reads (__main__.FailureBShadowReconcileFakeGreen.test_02_formal_and_shadow_sets_are_disjoint_reads) ... ok
+test_03_fake_green_shadow_must_light_red_in_reconcile (__main__.FailureBShadowReconcileFakeGreen.test_03_fake_green_shadow_must_light_red_in_reconcile) ... ok
+test_04_overview_shadow_set_excludes_fake_green (__main__.FailureBShadowReconcileFakeGreen.test_04_overview_shadow_set_excludes_fake_green) ... ok
+test_05_fix_surface_spans_three_services_not_hull_single_point (__main__.FailureBShadowReconcileFakeGreen.test_05_fix_surface_spans_three_services_not_hull_single_point) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.370s
+
+OK

@@ -1,0 +1,120 @@
+{
+  "bone_signature": "drydock-06-工单未闭环禁降级闸",
+  "base_url": "http://127.0.0.1:12925",
+  "js": {
+    "http_status": 200,
+    "markers": {
+      "bone_literal": true,
+      "light_hook": true,
+      "downgrade_hook": true,
+      "close_hook": true,
+      "recon_endpoint": true,
+      "board_endpoint": true,
+      "shadow_set_endpoint": true
+    }
+  },
+  "pages": [
+    {
+      "order": 1,
+      "path": "/defect-grading",
+      "name": "缺陷分级",
+      "http_status": 200,
+      "ok": true,
+      "checks": {
+        "http_200": true,
+        "bone_in_html": true,
+        "dd06js_tag": true,
+        "mount_present": true,
+        "hook:data-dd06-grade-cards": true,
+        "hook:data-dd06-formal-set": true,
+        "hook:data-dd06-shadow-set": true,
+        "hook:data-dd06-recon": true,
+        "hook:data-dd06-downgrade": true,
+        "hook:data-dd06-light": true,
+        "column:闭环灯栏": true,
+        "column:降级写口栏": true
+      }
+    },
+    {
+      "order": 2,
+      "path": "/repair-orders",
+      "name": "修复工单",
+      "http_status": 200,
+      "ok": true,
+      "checks": {
+        "http_200": true,
+        "bone_in_html": true,
+        "dd06js_tag": true,
+        "mount_present": true,
+        "hook:data-dd06-wo-cards": true,
+        "hook:data-dd06-recon": true,
+        "hook:data-dd06-close": true,
+        "hook:data-dd06-light": true,
+        "column:闭环灯栏": true,
+        "column:闭环操作栏": true
+      }
+    },
+    {
+      "order": 3,
+      "path": "/hull-thickness",
+      "name": "船体测厚",
+      "http_status": 200,
+      "ok": true,
+      "checks": {
+        "http_200": true,
+        "bone_in_html": true,
+        "dd06js_tag": true,
+        "mount_present": true,
+        "hook:data-dd06-hull-summary": true,
+        "hook:data-dd06-recon": true,
+        "hook:data-dd06-cut-status": true
+      }
+    },
+    {
+      "order": 4,
+      "path": "/seaworth-cert",
+      "name": "适航放行证",
+      "http_status": 200,
+      "ok": true,
+      "checks": {
+        "http_200": true,
+        "bone_in_html": true,
+        "dd06js_tag": true,
+        "mount_present": true,
+        "hook:data-dd06-cert-ledger": true,
+        "hook:data-dd06-cert-fingerprints": true,
+        "hook:data-dd06-recon": true,
+        "hook:data-dd06-recon-btn": true
+      }
+    },
+    {
+      "order": 5,
+      "path": "/exit-survey",
+      "name": "出坞贯验",
+      "http_status": 200,
+      "ok": true,
+      "checks": {
+        "http_200": true,
+        "bone_in_html": true,
+        "dd06js_tag": true,
+        "mount_present": true,
+        "hook:data-dd06-exit-cut": true,
+        "hook:data-dd06-recon": true,
+        "hook:data-dd06-cut-status": true
+      }
+    }
+  ],
+  "board": {
+    "http_status": 200,
+    "signature_ok": true,
+    "cards": 2,
+    "formal_set": 1,
+    "shadow_set": 1,
+    "ledger": 1,
+    "recon_result": "互斥一致",
+    "recon_ok": true,
+    "fixture_card_light": "green",
+    "fixture_card_wo": "WO-YH18-DD06"
+  },
+  "all_pass": true
+}

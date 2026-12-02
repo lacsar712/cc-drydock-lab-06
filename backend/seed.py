@@ -226,12 +226,82 @@ def seed_data() -> None:
             ),
         )
 
+        # ===== drydock-06 现场补记06 夹具：远航十八 工单未闭环却降级放行 =====
+        yh18_reading_id = execute(
+            conn,
+            """
+            INSERT INTO thickness_readings
+            (ship_id, zone_code, plate_side, reading_mm, min_allow_mm, gauge_serial,
+             taken_at, measured_by, verdict)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (ship_ids[1], "C-TANK-06", "左舷", 8.8, 9.0, "UT-0618", _ts(-8), "dispatcher", "临界"),
+        )
+        yh18_defect_id = execute(
+            conn,
+            """
+            INSERT INTO defect_grades
+            (ship_id, defect_code, location, grade, description, linked_reading_id, status, graded_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                ship_ids[1],
+                "DEF-YH18-DD06",
+                "油舱左舷第6肋位",
+                "B",
+                "现场补记06：工单未闭环，拟降级C放行（工单未闭环禁降级闸夹具）",
+                yh18_reading_id,
+                "已确认",
+                _ts(-9),
+            ),
+        )
+        yh18_wo_id = execute(
+            conn,
+            """
+            INSERT INTO repair_work_orders
+            (ship_id, wo_no, defect_id, trade, scope_text, status, dispatcher, started_at, closed_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                ship_ids[1],
+                "WO-YH18-DD06",
+                yh18_defect_id,
+                "船体",
+                "油舱第6肋位换板+密性试验（工单闭环依赖，未闭环禁降级）",
+                "施工中",
+                "dispatcher",
+                _ts(-4),
+                None,
+            ),
+        )
+        execute(
+            conn,
+            """
+            INSERT INTO dd06_closure_snapshots
+            (gate_key, ship_id, wo_id, wo_no, defect_id, closure_field, closure_state,
+             is_closed, light, snapshot_source, snapshot_at, refresh_count,
+             reject_refresh_count, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, 'closed_at', '未闭环', 0, 'red',
+                    'dock-inspection-snapshot', ?, 0, 0, ?, ?)
+            """,
+            (
+                "DD06-CLOSURE-DEP:WO-YH18-DD06",
+                ship_ids[1],
+                yh18_wo_id,
+                "WO-YH18-DD06",
+                yh18_defect_id,
+                _ts(-4),
+                _ts(-4),
+                _ts(-4),
+            ),
+        )
+
         execute(
             conn,
             """
             INSERT INTO audit_log (actor, action, entity, entity_id, detail, created_at)
             VALUES (?, ?, ?, ?, ?, ?)
             """,
-            ("system", "seed", "drydock", 0, "坞检台种子加载完成", _ts(-200)),
+            ("system", "seed", "drydock", 0, "坞检台种子加载完成（含 drydock-06 远航十八夹具）", _ts(-200)),
         )
         _ = draft_cert

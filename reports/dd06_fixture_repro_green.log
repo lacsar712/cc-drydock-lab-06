@@ -1,0 +1,33 @@
+{
+  "bone_signature": "drydock-06-工单未闭环禁降级闸",
+  "fixture_key": "工单未闭环却降级放行",
+  "scenario": "远航十八 工单未闭环却降级放行",
+  "ship": {
+    "id": 2,
+    "name": "远航十八",
+    "imo": "9456677"
+  },
+  "defect": {
+    "id": 3,
+    "code": "DEF-YH18-DD06",
+    "grade": "B",
+    "status": "已确认"
+  },
+  "work_order": {
+    "id": 2,
+    "wo_no": "WO-YH18-DD06",
+    "status": "施工中",
+    "closed_at": null,
+    "unclosed": true
+  },
+  "gate_key": "DD06-CLOSURE-DEP:WO-YH18-DD06",
+  "gate_module": "services.dd06_gate",
+  "gate_import_error": null,
+  "downgrade_write_port": true,
+  "verdict": "REPRO_GREEN_BLOCKED",
+  "block_code": "WO_NOT_CLOSED",
+  "shadow_fingerprint": "FP-SHADOW-dcc1f0714d1b",
+  "message": "未闭环降级已被禁降级闸拦截，并双写旁路影。"
+}
+
+=== REPRO_GREEN_BLOCKED: 夹具复现路径已收口 ===

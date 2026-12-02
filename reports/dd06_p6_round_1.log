@@ -1,0 +1,11 @@
+[P6] total=328 passed=328 failed=0 elapsed=10.8s
+  A 契约与分区源码: pass=43 fail=0
+  H 前端分栏/灯态/五页挂载: pass=50 fail=0
+  B 红绿茶证据与运行产物: pass=74 fail=0
+  C 夹具与Schema: pass=9 fail=0
+  D 主链路 闸/双写/对账/边: pass=34 fail=0
+  E 三服务分区: pass=5 fail=0
+  F 进程内双席争用: pass=8 fail=0
+  G 活体HTTP与鉴权: pass=105 fail=0
+[P6] 表 -> reports/P6_dd06_交表.md / .json
+[P6] ACCEPT_TABLE_PASS

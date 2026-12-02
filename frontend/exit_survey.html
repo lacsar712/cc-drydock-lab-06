@@ -15,6 +15,31 @@
       <p id="session-banner" class="session-banner">加载会话…</p>
     </header>
     <div id="flash-bar" class="flash-bar hidden"></div>
+
+    <!-- ========== drydock-06 切口：出坞贯验（五页链第 5 站 · 收工核切口） ========== -->
+    <section class="panel dd06-panel" data-dd06-mount="exit">
+      <span class="dd06-bone" data-dd06-bone>drydock-06-工单未闭环禁降级闸</span>
+      <div class="dd06-cut-strip">
+        <span class="dd06-cut-title">06 五页链切口 · 第 5 站 出坞贯验（收工依次核 06 切口）</span>
+        <a href="/defect-grading">①缺陷分级</a> →
+        <a href="/repair-orders">②修复工单</a> →
+        <a href="/hull-thickness">③船体测厚</a> →
+        <a href="/seaworth-cert">④适航放行证</a> →
+        <a href="/exit-survey">⑤出坞贯验</a>
+        <span data-dd06-cut-status class="dd06-section-note">DD06 闸板加载中…</span>
+      </div>
+      <div class="dd06-legend">
+        出坞贯验前按任务卡规定顺序逐页核 06 切口：每页均须 HTTP 200、含骨签
+        <code>drydock-06-工单未闭环禁降级闸</code>、挂 <code>/static/js/dd06.js</code>；
+        缺陷分级页灯栏与降级钮分栏、修复工单页远航十八卡片可见、适航页账册双写与影子对账互斥一致。
+      </div>
+      <div data-dd06-recon></div>
+      <div class="dd06-set-block">
+        <h3>五页 06 切口顺序核验（本页浏览器内逐页回读骨签）</h3>
+        <div data-dd06-exit-cut></div>
+      </div>
+    </section>
+
     <section class="panel">
       <h2>当前数据</h2>
       <div id="data-table" class="table-host"></div>
@@ -34,5 +59,6 @@
   </div>
   <script src="/static/js/common.js"></script>
   <script src="/static/js/pages/exit_survey.js"></script>
+  <script src="/static/js/dd06.js"></script>
 </body>
 </html>

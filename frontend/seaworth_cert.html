@@ -15,6 +15,37 @@
       <p id="session-banner" class="session-banner">加载会话…</p>
     </header>
     <div id="flash-bar" class="flash-bar hidden"></div>
+
+    <!-- ========== drydock-06 切口：适航旁路账册 / 影子对账（五页链第 4 站） ========== -->
+    <section class="panel dd06-panel" data-dd06-mount="cert">
+      <span class="dd06-bone" data-dd06-bone>drydock-06-工单未闭环禁降级闸</span>
+      <div class="dd06-cut-strip">
+        <span class="dd06-cut-title">06 五页链切口 · 第 4 站 适航放行证</span>
+        <a href="/defect-grading">①缺陷分级</a> →
+        <a href="/repair-orders">②修复工单</a> →
+        <a href="/hull-thickness">③船体测厚</a> →
+        <a href="/seaworth-cert">④适航放行证</a> →
+        <a href="/exit-survey">⑤出坞贯验</a>
+        <span data-dd06-cut-status class="dd06-section-note">DD06 闸板加载中…</span>
+      </div>
+      <div class="dd06-legend">
+        <b>适航旁路账册双写两轨：</b>未闭环降级被闸口拦截时，在<b>同一事务</b>内写
+        <code>dd06_bypass_ledger</code>（轨名「适航旁路账册」，verdict=拦截-工单未闭环，releasable=0）
+        与 <code>dd06_bypass_fingerprints</code>（集名「旁路降级指纹集」，FP-SHADOW- 指纹），
+        两轨同成同败；总览改读 trusted 指纹集，假绿/可放行污染行被剔除但账册留痕。
+        <button type="button" class="dd06-btn dd06-tag-clean" data-dd06-recon-btn style="margin-left:0.6rem;padding:0.2rem 0.7rem;">执行 影子对账-06</button>
+      </div>
+      <div data-dd06-recon></div>
+      <div class="dd06-set-block">
+        <h3>适航旁路账册（全量留痕，含故障注入的假绿行供对账亮红）</h3>
+        <div data-dd06-cert-ledger></div>
+      </div>
+      <div class="dd06-set-block">
+        <h3>旁路降级指纹集（总览 trusted 读口，与可降级正式集合互斥）</h3>
+        <div data-dd06-cert-fingerprints></div>
+      </div>
+    </section>
+
     <section class="panel">
       <h2>当前数据</h2>
       <div id="data-table" class="table-host"></div>
@@ -34,5 +65,6 @@
   </div>
   <script src="/static/js/common.js"></script>
   <script src="/static/js/pages/seaworth_cert.js"></script>
+  <script src="/static/js/dd06.js"></script>
 </body>
 </html>

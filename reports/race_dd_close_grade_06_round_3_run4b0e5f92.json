@@ -1,0 +1,188 @@
+{
+  "race_key": "race_dd_close_grade_06",
+  "bone_signature": "drydock-06-工单未闭环禁降级闸",
+  "round": 3,
+  "pairs": 6,
+  "run_id": "4b0e5f92",
+  "pair_records": [
+    {
+      "pair": 0,
+      "wo_id": 15,
+      "wo_no": "WO-RACE06-4b0e5f92-R3-P0",
+      "dg_no": "DG-RACE06-4b0e5f92-R3-P0",
+      "close": {
+        "seat": "工单闭环席",
+        "request": "POST /api/work-orders/15/close",
+        "http_status": 200,
+        "elapsed_ms": 94.9,
+        "ok": true,
+        "wo_status": "已关闭",
+        "error": null
+      },
+      "grade": {
+        "seat": "缺陷分级降级席",
+        "request": "POST /api/dd06/downgrade",
+        "http_status": 201,
+        "elapsed_ms": 190.2,
+        "gate_key": "DD06-CLOSURE-DEP:WO-RACE06-4b0e5f92-R3-P0",
+        "error": null,
+        "edge": "formal",
+        "closure_state": "已闭环",
+        "fingerprint": "FP-FORMAL-5f12e0e22f94"
+      }
+    },
+    {
+      "pair": 1,
+      "wo_id": 16,
+      "wo_no": "WO-RACE06-4b0e5f92-R3-P1",
+      "dg_no": "DG-RACE06-4b0e5f92-R3-P1",
+      "close": {
+        "seat": "工单闭环席",
+        "request": "POST /api/work-orders/16/close",
+        "http_status": 200,
+        "elapsed_ms": 208.5,
+        "ok": true,
+        "wo_status": "已关闭",
+        "error": null
+      },
+      "grade": {
+        "seat": "缺陷分级降级席",
+        "request": "POST /api/dd06/downgrade",
+        "http_status": 409,
+        "elapsed_ms": 103.3,
+        "gate_key": "DD06-CLOSURE-DEP:WO-RACE06-4b0e5f92-R3-P1",
+        "error": "工单未闭环禁降级闸拦截：WO-RACE06-4b0e5f92-R3-P1 闭环依赖未满足（工单未闭环·红灯），降级正式写口已拒，影入适航旁路账册。",
+        "edge": "shadow-blocked",
+        "code": "WO_NOT_CLOSED",
+        "light": "red",
+        "shadow_fingerprint": "FP-SHADOW-6185f34c4aa9"
+      }
+    },
+    {
+      "pair": 2,
+      "wo_id": 17,
+      "wo_no": "WO-RACE06-4b0e5f92-R3-P2",
+      "dg_no": "DG-RACE06-4b0e5f92-R3-P2",
+      "close": {
+        "seat": "工单闭环席",
+        "request": "POST /api/work-orders/17/close",
+        "http_status": 200,
+        "elapsed_ms": 103.3,
+        "ok": true,
+        "wo_status": "已关闭",
+        "error": null
+      },
+      "grade": {
+        "seat": "缺陷分级降级席",
+        "request": "POST /api/dd06/downgrade",
+        "http_status": 201,
+        "elapsed_ms": 203.1,
+        "gate_key": "DD06-CLOSURE-DEP:WO-RACE06-4b0e5f92-R3-P2",
+        "error": null,
+        "edge": "formal",
+        "closure_state": "已闭环",
+        "fingerprint": "FP-FORMAL-489cef996495"
+      }
+    },
+    {
+      "pair": 3,
+      "wo_id": 18,
+      "wo_no": "WO-RACE06-4b0e5f92-R3-P3",
+      "dg_no": "DG-RACE06-4b0e5f92-R3-P3",
+      "close": {
+        "seat": "工单闭环席",
+        "request": "POST /api/work-orders/18/close",
+        "http_status": 200,
+        "elapsed_ms": 199.4,
+        "ok": true,
+        "wo_status": "已关闭",
+        "error": null
+      },
+      "grade": {
+        "seat": "缺陷分级降级席",
+        "request": "POST /api/dd06/downgrade",
+        "http_status": 409,
+        "elapsed_ms": 98.6,
+        "gate_key": "DD06-CLOSURE-DEP:WO-RACE06-4b0e5f92-R3-P3",
+        "error": "工单未闭环禁降级闸拦截：WO-RACE06-4b0e5f92-R3-P3 闭环依赖未满足（工单未闭环·红灯），降级正式写口已拒，影入适航旁路账册。",
+        "edge": "shadow-blocked",
+        "code": "WO_NOT_CLOSED",
+        "light": "red",
+        "shadow_fingerprint": "FP-SHADOW-d1e6023a6ba5"
+      }
+    },
+    {
+      "pair": 4,
+      "wo_id": 19,
+      "wo_no": "WO-RACE06-4b0e5f92-R3-P4",
+      "dg_no": "DG-RACE06-4b0e5f92-R3-P4",
+      "close": {
+        "seat": "工单闭环席",
+        "request": "POST /api/work-orders/19/close",
+        "http_status": 200,
+        "elapsed_ms": 199.5,
+        "ok": true,
+        "wo_status": "已关闭",
+        "error": null
+      },
+      "grade": {
+        "seat": "缺陷分级降级席",
+        "request": "POST /api/dd06/downgrade",
+        "http_status": 409,
+        "elapsed_ms": 99.0,
+        "gate_key": "DD06-CLOSURE-DEP:WO-RACE06-4b0e5f92-R3-P4",
+        "error": "工单未闭环禁降级闸拦截：WO-RACE06-4b0e5f92-R3-P4 闭环依赖未满足（工单未闭环·红灯），降级正式写口已拒，影入适航旁路账册。",
+        "edge": "shadow-blocked",
+        "code": "WO_NOT_CLOSED",
+        "light": "red",
+        "shadow_fingerprint": "FP-SHADOW-5304539198d8"
+      }
+    },
+    {
+      "pair": 5,
+      "wo_id": 20,
+      "wo_no": "WO-RACE06-4b0e5f92-R3-P5",
+      "dg_no": "DG-RACE06-4b0e5f92-R3-P5",
+      "close": {
+        "seat": "工单闭环席",
+        "request": "POST /api/work-orders/20/close",
+        "http_status": 200,
+        "elapsed_ms": 172.9,
+        "ok": true,
+        "wo_status": "已关闭",
+        "error": null
+      },
+      "grade": {
+        "seat": "缺陷分级降级席",
+        "request": "POST /api/dd06/downgrade",
+        "http_status": 409,
+        "elapsed_ms": 98.6,
+        "gate_key": "DD06-CLOSURE-DEP:WO-RACE06-4b0e5f92-R3-P5",
+        "error": "工单未闭环禁降级闸拦截：WO-RACE06-4b0e5f92-R3-P5 闭环依赖未满足（工单未闭环·红灯），降级正式写口已拒，影入适航旁路账册。",
+        "edge": "shadow-blocked",
+        "code": "WO_NOT_CLOSED",
+        "light": "red",
+        "shadow_fingerprint": "FP-SHADOW-a319c64faa52"
+      }
+    }
+  ],
+  "counts": {
+    "formal": 2,
+    "shadow_blocked": 4,
+    "pairs": 6
+  },
+  "reconcile": {
+    "run_key": "影子对账-06",
+    "ok": true,
+    "result": "互斥一致",
+    "formal_count": 6,
+    "shadow_count": 12,
+    "fake_green_count": 0,
+    "overlap_fingerprints": [],
+    "releasable_overlap_keys": []
+  },
+  "formal_set_size": 6,
+  "shadow_set_size": 12,
+  "violations": [],
+  "invariant_pass": true
+}

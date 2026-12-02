@@ -1,0 +1,25 @@
+[race_dd_close_grade_06] bone=drydock-06-工单未闭环禁降级闸 base=http://127.0.0.1:12925 rounds=3 pairs=6 run=4b0e5f92
+login ok as dispatcher（双席共用写会话）
+-- 第 1 轮：6 对 | formal=4 shadow-blocked=2 | 对账=互斥一致 ok=True | 不变量=PASS
+   R1P00 wo=WO-RACE06-4b0e5f92-R1-P0 close=200 grade=201/formal light=已闭环
+   R1P01 wo=WO-RACE06-4b0e5f92-R1-P1 close=200 grade=201/formal light=已闭环
+   R1P02 wo=WO-RACE06-4b0e5f92-R1-P2 close=200 grade=201/formal light=已闭环
+   R1P03 wo=WO-RACE06-4b0e5f92-R1-P3 close=200 grade=409/shadow-blocked light=red
+   R1P04 wo=WO-RACE06-4b0e5f92-R1-P4 close=200 grade=409/shadow-blocked light=red
+   R1P05 wo=WO-RACE06-4b0e5f92-R1-P5 close=200 grade=201/formal light=已闭环
+-- 第 2 轮：6 对 | formal=0 shadow-blocked=6 | 对账=互斥一致 ok=True | 不变量=PASS
+   R2P00 wo=WO-RACE06-4b0e5f92-R2-P0 close=200 grade=409/shadow-blocked light=red
+   R2P01 wo=WO-RACE06-4b0e5f92-R2-P1 close=200 grade=409/shadow-blocked light=red
+   R2P02 wo=WO-RACE06-4b0e5f92-R2-P2 close=200 grade=409/shadow-blocked light=red
+   R2P03 wo=WO-RACE06-4b0e5f92-R2-P3 close=200 grade=409/shadow-blocked light=red
+   R2P04 wo=WO-RACE06-4b0e5f92-R2-P4 close=200 grade=409/shadow-blocked light=red
+   R2P05 wo=WO-RACE06-4b0e5f92-R2-P5 close=200 grade=409/shadow-blocked light=red
+-- 第 3 轮：6 对 | formal=2 shadow-blocked=4 | 对账=互斥一致 ok=True | 不变量=PASS
+   R3P00 wo=WO-RACE06-4b0e5f92-R3-P0 close=200 grade=201/formal light=已闭环
+   R3P01 wo=WO-RACE06-4b0e5f92-R3-P1 close=200 grade=409/shadow-blocked light=red
+   R3P02 wo=WO-RACE06-4b0e5f92-R3-P2 close=200 grade=201/formal light=已闭环
+   R3P03 wo=WO-RACE06-4b0e5f92-R3-P3 close=200 grade=409/shadow-blocked light=red
+   R3P04 wo=WO-RACE06-4b0e5f92-R3-P4 close=200 grade=409/shadow-blocked light=red
+   R3P05 wo=WO-RACE06-4b0e5f92-R3-P5 close=200 grade=409/shadow-blocked light=red
+[race_dd_close_grade_06] 汇总 all_invariant_pass=True -> reports/race_dd_close_grade_06.json
+骨签 drydock-06-工单未闭环禁降级闸

@@ -1,0 +1,31 @@
+{
+  "bone_signature": "drydock-06-工单未闭环禁降级闸",
+  "fixture_key": "工单未闭环却降级放行",
+  "scenario": "远航十八 工单未闭环却降级放行",
+  "ship": {
+    "id": 2,
+    "name": "远航十八",
+    "imo": "9456677"
+  },
+  "defect": {
+    "id": 3,
+    "code": "DEF-YH18-DD06",
+    "grade": "B",
+    "status": "已确认"
+  },
+  "work_order": {
+    "id": 2,
+    "wo_no": "WO-YH18-DD06",
+    "status": "施工中",
+    "closed_at": null,
+    "unclosed": true
+  },
+  "gate_key": "DD06-CLOSURE-DEP:WO-YH18-DD06",
+  "gate_module": null,
+  "gate_import_error": "ImportError: cannot import name 'dd06_gate' from 'services' (/workspace/backend/services/__init__.py)",
+  "downgrade_write_port": false,
+  "verdict": "REPRO_RED",
+  "message": "夹具已复现：远航十八工单未闭环；但「工单未闭环禁降级闸」与降级写口不存在，旧链路可直接降级放行（功能06 缺口）。"
+}
+
+=== REPRO_RED: 先见红，随后才允许改码 ===

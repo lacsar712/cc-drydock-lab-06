@@ -1,0 +1,51 @@
+test_00_fixture_key_and_bone_signature_are_pinned (__main__.FailureAFixtureRedThenGate.test_00_fixture_key_and_bone_signature_are_pinned) ... ok
+test_01_fixture_yuanhang18_unclosed_wo_exists (__main__.FailureAFixtureRedThenGate.test_01_fixture_yuanhang18_unclosed_wo_exists) ... FAIL
+test_02_unclosed_downgrade_is_blocked_formal_write_must_not_land (__main__.FailureAFixtureRedThenGate.test_02_unclosed_downgrade_is_blocked_formal_write_must_not_land) ... ERROR
+test_03_blocked_attempt_double_writes_bypass_two_tracks_same_txn (__main__.FailureAFixtureRedThenGate.test_03_blocked_attempt_double_writes_bypass_two_tracks_same_txn) ... ERROR
+test_04_closure_light_red_then_green_after_close_and_grey_missing (__main__.FailureAFixtureRedThenGate.test_04_closure_light_red_then_green_after_close_and_grey_missing) ... ERROR
+test_05_after_closure_downgrade_formal_edge_succeeds (__main__.FailureAFixtureRedThenGate.test_05_after_closure_downgrade_formal_edge_succeeds) ... ERROR
+
+======================================================================
+ERROR: test_02_unclosed_downgrade_is_blocked_formal_write_must_not_land (__main__.FailureAFixtureRedThenGate.test_02_unclosed_downgrade_is_blocked_formal_write_must_not_land)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f06_a.py", line 56, in test_02_unclosed_downgrade_is_blocked_formal_write_must_not_land
+    from services.dd06_gate import DowngradeBlocked
+ModuleNotFoundError: No module named 'services.dd06_gate'
+
+======================================================================
+ERROR: test_03_blocked_attempt_double_writes_bypass_two_tracks_same_txn (__main__.FailureAFixtureRedThenGate.test_03_blocked_attempt_double_writes_bypass_two_tracks_same_txn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f06_a.py", line 95, in test_03_blocked_attempt_double_writes_bypass_two_tracks_same_txn
+    from services.dd06_gate import DowngradeBlocked
+ModuleNotFoundError: No module named 'services.dd06_gate'
+
+======================================================================
+ERROR: test_04_closure_light_red_then_green_after_close_and_grey_missing (__main__.FailureAFixtureRedThenGate.test_04_closure_light_red_then_green_after_close_and_grey_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f06_a.py", line 141, in test_04_closure_light_red_then_green_after_close_and_grey_missing
+    from services.dd06_gate import get_closure_card, DowngradeBlocked
+ModuleNotFoundError: No module named 'services.dd06_gate'
+
+======================================================================
+ERROR: test_05_after_closure_downgrade_formal_edge_succeeds (__main__.FailureAFixtureRedThenGate.test_05_after_closure_downgrade_formal_edge_succeeds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f06_a.py", line 179, in test_05_after_closure_downgrade_formal_edge_succeeds
+    from services.dd06_gate import list_formal_downgrades
+ModuleNotFoundError: No module named 'services.dd06_gate'
+
+======================================================================
+FAIL: test_01_fixture_yuanhang18_unclosed_wo_exists (__main__.FailureAFixtureRedThenGate.test_01_fixture_yuanhang18_unclosed_wo_exists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f06_a.py", line 46, in test_01_fixture_yuanhang18_unclosed_wo_exists
+    self.assertIsNotNone(wo, "夹具工单 WO-YH18-DD06 必须由夹具/种子落地")
+AssertionError: unexpectedly None : 夹具工单 WO-YH18-DD06 必须由夹具/种子落地
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.010s
+
+FAILED (failures=1, errors=4)

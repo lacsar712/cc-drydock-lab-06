@@ -1,0 +1,7 @@
+test_01_eight_pairs_concurrent_no_double_success (__main__.ContentionCloseGradeRace.test_01_eight_pairs_concurrent_no_double_success) ... ok
+test_02_race_key_pinned_for_dual_seat_script (__main__.ContentionCloseGradeRace.test_02_race_key_pinned_for_dual_seat_script) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 29.766s
+
+OK

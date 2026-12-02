@@ -1,0 +1,52 @@
+test_01_reconcile_keys_and_clean_state (__main__.FailureBShadowReconcileFakeGreen.test_01_reconcile_keys_and_clean_state) ... FAIL
+test_02_formal_and_shadow_sets_are_disjoint_reads (__main__.FailureBShadowReconcileFakeGreen.test_02_formal_and_shadow_sets_are_disjoint_reads) ... ERROR
+test_03_fake_green_shadow_must_light_red_in_reconcile (__main__.FailureBShadowReconcileFakeGreen.test_03_fake_green_shadow_must_light_red_in_reconcile) ... ERROR
+test_04_overview_shadow_set_excludes_fake_green (__main__.FailureBShadowReconcileFakeGreen.test_04_overview_shadow_set_excludes_fake_green) ... ERROR
+test_05_fix_surface_spans_three_services_not_hull_single_point (__main__.FailureBShadowReconcileFakeGreen.test_05_fix_surface_spans_three_services_not_hull_single_point) ... FAIL
+
+======================================================================
+ERROR: test_02_formal_and_shadow_sets_are_disjoint_reads (__main__.FailureBShadowReconcileFakeGreen.test_02_formal_and_shadow_sets_are_disjoint_reads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f06_b.py", line 73, in test_02_formal_and_shadow_sets_are_disjoint_reads
+    from services.dd06_gate import list_formal_downgrades, list_shadow_fingerprints
+ModuleNotFoundError: No module named 'services.dd06_gate'
+
+======================================================================
+ERROR: test_03_fake_green_shadow_must_light_red_in_reconcile (__main__.FailureBShadowReconcileFakeGreen.test_03_fake_green_shadow_must_light_red_in_reconcile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f06_b.py", line 92, in test_03_fake_green_shadow_must_light_red_in_reconcile
+    self._block_once("DG-DD06-B-003")
+  File "/workspace/tests/test_dd_f06_b.py", line 37, in _block_once
+    from services.dd06_gate import DowngradeBlocked
+ModuleNotFoundError: No module named 'services.dd06_gate'
+
+======================================================================
+ERROR: test_04_overview_shadow_set_excludes_fake_green (__main__.FailureBShadowReconcileFakeGreen.test_04_overview_shadow_set_excludes_fake_green)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f06_b.py", line 113, in test_04_overview_shadow_set_excludes_fake_green
+    from services.dd06_gate import list_shadow_fingerprints
+ModuleNotFoundError: No module named 'services.dd06_gate'
+
+======================================================================
+FAIL: test_01_reconcile_keys_and_clean_state (__main__.FailureBShadowReconcileFakeGreen.test_01_reconcile_keys_and_clean_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f06_b.py", line 60, in test_01_reconcile_keys_and_clean_state
+    self.assertTrue(hasattr(seaworth_cert, "reconcile_shadow_06"))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_05_fix_surface_spans_three_services_not_hull_single_point (__main__.FailureBShadowReconcileFakeGreen.test_05_fix_surface_spans_three_services_not_hull_single_point)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f06_b.py", line 131, in test_05_fix_surface_spans_three_services_not_hull_single_point
+    self.assertTrue(callable(getattr(repair_ticket, "closure_dependency_view", None)))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.511s
+
+FAILED (failures=2, errors=3)

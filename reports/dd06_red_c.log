@@ -1,0 +1,29 @@
+test_01_eight_pairs_concurrent_no_double_success (__main__.ContentionCloseGradeRace.test_01_eight_pairs_concurrent_no_double_success) ... ERROR
+test_02_race_key_pinned_for_dual_seat_script (__main__.ContentionCloseGradeRace.test_02_race_key_pinned_for_dual_seat_script) ... FAIL
+
+======================================================================
+ERROR: test_01_eight_pairs_concurrent_no_double_success (__main__.ContentionCloseGradeRace.test_01_eight_pairs_concurrent_no_double_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f06_c.py", line 132, in test_01_eight_pairs_concurrent_no_double_success
+    edges = [self._run_round(i) for i in range(PAIRS)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/test_dd_f06_c.py", line 132, in <listcomp>
+    edges = [self._run_round(i) for i in range(PAIRS)]
+             ^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/test_dd_f06_c.py", line 43, in _run_round
+    from services.dd06_gate import DowngradeBlocked
+ModuleNotFoundError: No module named 'services.dd06_gate'
+
+======================================================================
+FAIL: test_02_race_key_pinned_for_dual_seat_script (__main__.ContentionCloseGradeRace.test_02_race_key_pinned_for_dual_seat_script)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/test_dd_f06_c.py", line 149, in test_02_race_key_pinned_for_dual_seat_script
+    self.assertTrue(script.is_file(), "并发双请求脚本 race_dd_close_grade_06 必须就位")
+AssertionError: False is not true : 并发双请求脚本 race_dd_close_grade_06 必须就位
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.459s
+
+FAILED (failures=1, errors=1)

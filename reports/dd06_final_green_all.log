@@ -1,0 +1,36 @@
+===== DD06 FINAL GREEN RUN 2026-12-02T03:47:54Z =====
+----- test_dd_f06_a -----
+test_00_fixture_key_and_bone_signature_are_pinned (__main__.FailureAFixtureRedThenGate.test_00_fixture_key_and_bone_signature_are_pinned) ... ok
+test_01_fixture_yuanhang18_unclosed_wo_exists (__main__.FailureAFixtureRedThenGate.test_01_fixture_yuanhang18_unclosed_wo_exists) ... ok
+test_02_unclosed_downgrade_is_blocked_formal_write_must_not_land (__main__.FailureAFixtureRedThenGate.test_02_unclosed_downgrade_is_blocked_formal_write_must_not_land) ... ok
+test_03_blocked_attempt_double_writes_bypass_two_tracks_same_txn (__main__.FailureAFixtureRedThenGate.test_03_blocked_attempt_double_writes_bypass_two_tracks_same_txn) ... ok
+test_04_closure_light_red_then_green_after_close_and_grey_missing (__main__.FailureAFixtureRedThenGate.test_04_closure_light_red_then_green_after_close_and_grey_missing) ... ok
+test_05_after_closure_downgrade_formal_edge_succeeds (__main__.FailureAFixtureRedThenGate.test_05_after_closure_downgrade_formal_edge_succeeds) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.148s
+
+OK
+[test_dd_f06_a exit=0]
+----- test_dd_f06_b -----
+test_01_reconcile_keys_and_clean_state (__main__.FailureBShadowReconcileFakeGreen.test_01_reconcile_keys_and_clean_state) ... ok
+test_02_formal_and_shadow_sets_are_disjoint_reads (__main__.FailureBShadowReconcileFakeGreen.test_02_formal_and_shadow_sets_are_disjoint_reads) ... ok
+test_03_fake_green_shadow_must_light_red_in_reconcile (__main__.FailureBShadowReconcileFakeGreen.test_03_fake_green_shadow_must_light_red_in_reconcile) ... ok
+test_04_overview_shadow_set_excludes_fake_green (__main__.FailureBShadowReconcileFakeGreen.test_04_overview_shadow_set_excludes_fake_green) ... ok
+test_05_fix_surface_spans_three_services_not_hull_single_point (__main__.FailureBShadowReconcileFakeGreen.test_05_fix_surface_spans_three_services_not_hull_single_point) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.627s
+
+OK
+[test_dd_f06_b exit=0]
+----- test_dd_f06_c -----
+test_01_eight_pairs_concurrent_no_double_success (__main__.ContentionCloseGradeRace.test_01_eight_pairs_concurrent_no_double_success) ... ok
+test_02_race_key_pinned_for_dual_seat_script (__main__.ContentionCloseGradeRace.test_02_race_key_pinned_for_dual_seat_script) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.217s
+
+OK
+[test_dd_f06_c exit=0]
+TOTAL_TEST_SECONDS=14

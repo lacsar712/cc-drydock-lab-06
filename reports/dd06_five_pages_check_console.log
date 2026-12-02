@@ -1,0 +1,11 @@
+[dd06-five-pages] 登录 dispatcher @ http://127.0.0.1:12925
+[骨签] drydock-06-工单未闭环禁降级闸
+顺序：缺陷分级 → 修复工单 → 船体测厚 → 适航放行证 → 出坞贯验
+[共享脚本] /static/js/dd06.js HTTP 200 bytes=24372 markers={'bone_literal': True, 'light_hook': True, 'downgrade_hook': True, 'close_hook': True, 'recon_endpoint': True, 'board_endpoint': True, 'shadow_set_endpoint': True}
+  [1] 缺陷分级 /defect-grading HTTP 200 -> PASS
+  [2] 修复工单 /repair-orders HTTP 200 -> PASS
+  [3] 船体测厚 /hull-thickness HTTP 200 -> PASS
+  [4] 适航放行证 /seaworth-cert HTTP 200 -> PASS
+  [5] 出坞贯验 /exit-survey HTTP 200 -> PASS
+[板接口] {"http_status": 200, "signature_ok": true, "cards": 2, "formal_set": 1, "shadow_set": 1, "ledger": 1, "recon_result": "互斥一致", "recon_ok": true, "fixture_card_light": "green", "fixture_card_wo": "WO-YH18-DD06"}
+[结论] 五页 06 切口核验 全部通过 -> reports/dd06_five_pages_check.{log,json}

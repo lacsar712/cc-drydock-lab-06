@@ -15,6 +15,28 @@
       <p id="session-banner" class="session-banner">加载会话…</p>
     </header>
     <div id="flash-bar" class="flash-bar hidden"></div>
+
+    <!-- ========== drydock-06 切口：船体测厚页（五页链第 3 站） ========== -->
+    <section class="panel dd06-panel" data-dd06-mount="hull">
+      <span class="dd06-bone" data-dd06-bone>drydock-06-工单未闭环禁降级闸</span>
+      <div class="dd06-cut-strip">
+        <span class="dd06-cut-title">06 五页链切口 · 第 3 站 船体测厚</span>
+        <a href="/defect-grading">①缺陷分级</a> →
+        <a href="/repair-orders">②修复工单</a> →
+        <a href="/hull-thickness">③船体测厚</a> →
+        <a href="/seaworth-cert">④适航放行证</a> →
+        <a href="/exit-survey">⑤出坞贯验</a>
+        <span data-dd06-cut-status class="dd06-section-note">DD06 闸板加载中…</span>
+      </div>
+      <div data-dd06-hull-summary></div>
+      <div data-dd06-recon></div>
+      <p class="dd06-section-note">本页测厚读数是缺陷分级的证据来源之一（远航十八夹具缺陷关联 UT-0618 测厚记录），
+        但 <b>hull_thickness 是单测点服务，不是「工单未闭环禁降级闸」的落点</b>；
+        闸口由 repair_ticket / defect_triage / dd06_gate / seaworth_cert 四者分区承担，
+        不存在「改 hull_thickness 单点救齐三红」的路径。闭环灯与降级钮请见
+        <a href="/defect-grading">缺陷分级页分栏卡片</a>。</p>
+    </section>
+
     <section class="panel">
       <h2>当前数据</h2>
       <div id="data-table" class="table-host"></div>
@@ -34,5 +56,6 @@
   </div>
   <script src="/static/js/common.js"></script>
   <script src="/static/js/pages/hull_thickness.js"></script>
+  <script src="/static/js/dd06.js"></script>
 </body>
 </html>

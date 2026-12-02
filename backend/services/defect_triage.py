@@ -5,7 +5,7 @@ from datetime import datetime
 from typing import Any
 
 from db import connect, execute, fetch_all, fetch_one
-
+from services import dd06_gate
 
 VALID_GRADES = {"A", "B", "C", "D"}
 
@@ -71,3 +71,20 @@ def confirm_defect(defect_id: int, actor: str) -> dict[str, Any] | None:
             (actor, "confirm", "defect_grades", defect_id, "已确认", now),
         )
         return fetch_one(conn, "SELECT * FROM defect_grades WHERE id = ?", (defect_id,))
+
+
+# ===================== drydock-06：缺陷分级降级写口 =====================
+
+def downgrade_defect(payload: dict[str, Any], actor: str) -> dict[str, Any]:
+    """缺陷分级「降级放行」写口。
+
+    本函数是分级页唯一降级写入口，强制经过主能力
+    「工单未闭环禁降级闸」：未闭环 -> dd06_gate.DowngradeBlocked，
+    正式集合不落行，偷降影双写适航旁路账册。
+    """
+    return dd06_gate.downgrade_through_gate(payload, actor)
+
+
+# 候选别名：分级联拒席/路由层可能按这些名字引用同一写口。
+grade_downgrade = downgrade_defect
+downgrade_release = downgrade_defect

@@ -1,0 +1,28 @@
+[P6] total=310 passed=294 failed=16 elapsed=23.42s
+  A 契约与分区源码: pass=41 fail=2
+  H 前端分栏/灯态/五页挂载: pass=50 fail=0
+  B 红绿茶证据与运行产物: pass=54 fail=2
+  C 夹具与Schema: pass=9 fail=0
+  D 主链路 闸/双写/对账/边: pass=34 fail=0
+  E 三服务分区: pass=5 fail=0
+  F 进程内双席争用: pass=8 fail=0
+  G 活体HTTP与鉴权: pass=93 fail=12
+[P6] 失败项：
+  #19 [A 契约与分区源码] 失败测甲 test_dd_f06_a 含拦截断言与 WO_NOT_CLOSED :: 
+  #33 [A 契约与分区源码] seaworth_cert 提供同事务双写 insert_bypass_tracks :: 
+  #121 [B 红绿茶证据与运行产物] reports/dd06_five_pages_check.log 含标记「全部通过」 :: 
+  #127 [B 红绿茶证据与运行产物] race 脚本执行 3 轮 :: 
+  #227 [G 活体HTTP与鉴权] 逐卡不变量 card#1 WO-RACE06-4b0e5f92-R3-P5 shadow 边必有旁影计数且灯非绿 :: 
+  #231 [G 活体HTTP与鉴权] 逐卡不变量 card#2 WO-RACE06-4b0e5f92-R3-P4 shadow 边必有旁影计数且灯非绿 :: 
+  #235 [G 活体HTTP与鉴权] 逐卡不变量 card#3 WO-RACE06-4b0e5f92-R3-P3 shadow 边必有旁影计数且灯非绿 :: 
+  #243 [G 活体HTTP与鉴权] 逐卡不变量 card#5 WO-RACE06-4b0e5f92-R3-P1 shadow 边必有旁影计数且灯非绿 :: 
+  #251 [G 活体HTTP与鉴权] 逐卡不变量 card#7 WO-RACE06-4b0e5f92-R2-P5 shadow 边必有旁影计数且灯非绿 :: 
+  #255 [G 活体HTTP与鉴权] 逐卡不变量 card#8 WO-RACE06-4b0e5f92-R2-P4 shadow 边必有旁影计数且灯非绿 :: 
+  #259 [G 活体HTTP与鉴权] 逐卡不变量 card#9 WO-RACE06-4b0e5f92-R2-P3 shadow 边必有旁影计数且灯非绿 :: 
+  #263 [G 活体HTTP与鉴权] 逐卡不变量 card#10 WO-RACE06-4b0e5f92-R2-P2 shadow 边必有旁影计数且灯非绿 :: 
+  #267 [G 活体HTTP与鉴权] 逐卡不变量 card#11 WO-RACE06-4b0e5f92-R2-P1 shadow 边必有旁影计数且灯非绿 :: 
+  #271 [G 活体HTTP与鉴权] 逐卡不变量 card#12 WO-RACE06-4b0e5f92-R2-P0 shadow 边必有旁影计数且灯非绿 :: 
+  #279 [G 活体HTTP与鉴权] 逐卡不变量 card#14 WO-RACE06-4b0e5f92-R1-P4 shadow 边必有旁影计数且灯非绿 :: 
+  #283 [G 活体HTTP与鉴权] 逐卡不变量 card#15 WO-RACE06-4b0e5f92-R1-P3 shadow 边必有旁影计数且灯非绿 :: 
+[P6] 表 -> reports/P6_dd06_交表.md / .json
+[P6] ACCEPT_TABLE_FAIL

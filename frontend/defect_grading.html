@@ -15,6 +15,45 @@
       <p id="session-banner" class="session-banner">加载会话…</p>
     </header>
     <div id="flash-bar" class="flash-bar hidden"></div>
+
+    <!-- ========== drydock-06 切口：工单未闭环禁降级闸（缺陷分级页） ========== -->
+    <section class="panel dd06-panel dd06-panel-grade" data-dd06-mount="grade">
+      <span class="dd06-bone" data-dd06-bone>drydock-06-工单未闭环禁降级闸</span>
+      <div class="dd06-cut-strip">
+        <span class="dd06-cut-title">06 五页链切口 · 第 1 站 缺陷分级</span>
+        <a href="/defect-grading">①缺陷分级</a> →
+        <a href="/repair-orders">②修复工单</a> →
+        <a href="/hull-thickness">③船体测厚</a> →
+        <a href="/seaworth-cert">④适航放行证</a> →
+        <a href="/exit-survey">⑤出坞贯验</a>
+        <span data-dd06-cut-status class="dd06-section-note">DD06 闸板加载中…</span>
+      </div>
+      <div class="dd06-legend">
+        <b>隔离验收（灯与钮分栏）：</b>「闭环灯栏」<code>[data-dd06-light]</code> 为坞检快照表
+        <code>dd06_closure_snapshots</code> 的只读三态灯（<span class="closure-light light-green"></span>绿=已闭环 /
+        <span class="closure-light light-red"></span>红=未闭环 /
+        <span class="closure-light light-grey"></span>灰=依赖缺失，<b>灰灯亮图标不算过关</b>）；
+        「闭环依赖字段/闸键」单列隔离；「降级写口栏」<code>[data-dd06-downgrade]</code> 是独立写口
+        <code>POST /api/dd06/downgrade</code>。<b>未完禁混读可放行集合</b>：未闭环降级只进旁路指纹集，
+        正式页只改读「可降级正式集合」，两集结果互斥；闭环取舍落定后本页只走被选边。
+        夹具键：<b>工单未闭环却降级放行</b>（远航十八 / WO-YH18-DD06）。
+        <button type="button" class="dd06-btn dd06-tag-clean" data-dd06-recon-btn style="margin-left:0.6rem;padding:0.2rem 0.7rem;">刷新影子对账-06</button>
+      </div>
+      <div data-dd06-recon></div>
+      <h2>远航十八 · 闭环依赖灯卡 × 降级写口（灯栏 / 字段栏 / 钮栏 三列隔离）</h2>
+      <div data-dd06-grade-cards class="table-host"></div>
+      <div class="dd06-set-block">
+        <h3>现行改读：可降级正式集合 <span class="dd06-tag dd06-tag-formal" data-dd06-formal-count></span></h3>
+        <p class="dd06-section-note">仅收录闭环已满足且经闸口 formal 落行的降级；未闭环偷降不得混入。</p>
+        <div data-dd06-formal-set></div>
+      </div>
+      <div class="dd06-set-block">
+        <h3>总览改读：旁路降级指纹集 <span class="dd06-tag dd06-tag-shadow" data-dd06-shadow-count></span></h3>
+        <p class="dd06-section-note">未闭环偷降的影子分岔指纹（trusted 视图剔除假绿污染行）；与正式集合互斥。</p>
+        <div data-dd06-shadow-set></div>
+      </div>
+    </section>
+
     <section class="panel">
       <h2>当前数据</h2>
       <div id="data-table" class="table-host"></div>
@@ -34,5 +73,6 @@
   </div>
   <script src="/static/js/common.js"></script>
   <script src="/static/js/pages/defect_grading.js"></script>
+  <script src="/static/js/dd06.js"></script>
 </body>
 </html>

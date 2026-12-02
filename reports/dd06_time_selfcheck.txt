@@ -1,0 +1,122 @@
+================================================================================
+drydock-06 · 耗时自检报告
+骨签：drydock-06-工单未闭环禁降级闸
+夹具键：工单未闭环却降级放行（远航十八 WO-YH18-DD06）
+汇总时间：2026-12-02 11:50 CST（UTC+8）/ 03:50 UTC
+运行服务：http://127.0.0.1:12925（DRYDOCK_DATA=/tmp/dd06-run-data，
+          本轮录屏前于 11:44 全新建库，代码为 /workspace 最终态）
+
+结论：耗时自检：通过
+================================================================================
+
+一、任务卡强制证据逐项实测（含耗时与结果）
+
+1) 先用夹具复现功能 06（禁止跳过无复现直线改）
+   - reports/dd06_fixture_repro_red.log   ：改码前夹具复现 = REPRO_RED（旧码无闸）
+   - reports/dd06_fixture_repro_green.log ：实现后复现 = REPRO_GREEN_BLOCKED
+   - 夹具与骨签由 tests/dd06_fixture.py 以独立临时库进程内装配，不依赖常驻服务。
+
+2) 三条失败测先红、实现后转绿
+   - 先红日志（改码前留存）：reports/dd06_red_a.log、dd06_red_b.log、dd06_red_c.log
+   - 本轮最终复跑：reports/dd06_final_green_all.log（墙钟 14s，全部 exit=0）
+     · test_dd_f06_a（甲·未闭环不得正式成功）：6 tests OK，3.148s
+     · test_dd_f06_b（乙·对账不得把旁影标假绿 / 三服务分区非 hull 单点）：5 tests OK，4.627s
+     · test_dd_f06_c（丙·Barrier 双席关单×降级同窗不双成）：2 tests OK，6.217s
+   - 历史绿跑留存：dd06_green_{a,b,c}.log、dd06_unittest_rerun3.log。
+
+3) P6 交表（门槛：检查数 >115；>110 须复跑三轮）
+   - reports/P6_dd06_交表.json / P6_dd06_交表.md：total_checks=328，passed=328，
+     failed=0，threshold_required=115，threshold_cleared=true（生成于 2026-12-02 10:58）
+   - 三轮复跑日志 dd06_p6_round_1/2/3.log 均为 [P6] ACCEPT_TABLE_PASS：
+     第 1 轮 328/328 elapsed=10.8s；第 2 轮 328/328 elapsed=12.17s；
+     第 3 轮 328/328 elapsed=16.28s。
+     分组：A 契约与分区源码 43｜H 前端分栏/灯态/五页挂载 50｜B 红绿茶证据与产物 74｜
+     C 夹具与 Schema 9｜D 主链路闸/双写/对账/边 34｜E 三服务分区 5｜F 进程内双席争用 8｜
+     G 活体 HTTP 与鉴权 105。
+
+4) 双席并发脚本 race_dd_close_grade_06（任务指定 3 轮 × 6 对）
+   - 本轮终跑 run_id=cf9d49fd，命令
+     `python3 scripts/race_dd_close_grade_06.py --base-url http://127.0.0.1:12925 --rounds 3 --pairs 6`
+     墙钟 7s，进程 RACE_EXIT=0；reports/race_dd_close_grade_06_run_final.log 为逐对明细，
+     race_dd_close_grade_06_round_{1,2,3}.json 与聚合 race_dd_close_grade_06.json
+     （all_invariant_pass=true，三轮 invariant 全 True，每轮对账「互斥一致 ok=true」）。
+   - 18 对轨迹：正式边 5 对（close=200 且 grade=201/formal）、
+     同窗未满足闭环依赖被拦入旁影 13 对（grade=409/shadow-blocked，红灯）；
+     无任何一对双成功、无假绿、无互盖。
+   - 上一服务库 run_id=4b0e5f92 的同构三轮证据已保留为
+     race_dd_close_grade_06_run4b0e5f92.json 与 race_dd_close_grade_06_round_{1,2,3}_run4b0e5f92.json。
+   - 叠加录屏夹具自身的「先旁影后正式」弧（FP-SHADOW-7c60c625782a →
+     FP-FORMAL-4da02b74f896），终态板接口：cards=20（2 种子卡 + 18 竞速工单）、
+     formal_set=6、shadow_set=14、bypass_ledger=14，reconcile run#14
+     ok=true / 互斥一致 / 假绿闸键 0 / 指纹交集 [] / 可放行互盖 [] / 双轨缺配 0。
+
+5) 影子对账-06（同事务双写 +  joint-query 影子对账）
+   - 唯一闸口 backend/services/dd06_gate.py；降级拦截在同一事务双写
+     dd06_bypass_ledger（轨=适航旁路账册，releasable=0）与
+     dd06_bypass_fingerprints（集=旁路降级指纹集，FP-SHADOW-），同成同败；
+     reconcile_shadow_06 联查交集/假绿/互盖/配对并落 dd06_reconcile_runs。
+   - 录屏内三次对账条实测：运行#7（正式 1｜旁路指纹 1｜假绿 0｜交集 []｜互盖 []｜缺配 0）、
+     运行#8（适航页同值）、运行#9（出坞页同值），文案均含「互斥一致」。
+   - 乙测 test_dd_f06_b 五项全 OK，含「故障注入假绿必须在对账中亮红」
+     与「修复面横跨 repair_ticket/defect_triage/seaworth_cert，hull_thickness 单点
+     不得救齐三红」的源码/结构断言。
+
+6) 闭环灯与降级钮分栏录屏（本会话最后闭环项）
+   - 脚本 scripts/dd06_record_screen_06.py 绿跑（run4）：脚本时间戳
+     11:44:48（启动）→ 11:45:09（RECORD_RESULT）跨度 21s（含浏览器启动进程约 25s），
+     末行 `RECORD_RESULT PASS assertions=24`，进程退出码 0。
+   - reports/dd06_record_screen_06.json：all_dom_assertions_pass=true、
+     24 条断言全部 ok=true、fatal=null；完整事件见 dd06_record_screen_06.log，
+     本轮控制台输出见 dd06_record_screen_06_run4_console.log。
+   - 录屏文件（两份同内容）：
+     reports/dd06_screen_06_灯钮分栏与闭环被选边.webm
+     reports/dd06_screen_06_columns.webm
+     规格：19.04s、1440×960、VP9(yuv420p)、25fps、5,949,487 bytes；
+     已用 Playwright 缓存 ffmpeg 抽帧并人工目检：
+       t≈4s  缺陷分级页：红灯栏「工单未闭环·红灯 / closed_at：空」(第2列) 与
+             闸键字段栏 (第3列)、独立降级写口栏（C 级选择 + 降级放行钮 +
+             WO_NOT_CLOSED 红字拦截 + FP-SHADOW）三列隔离，骨签与五页链切口在屏；
+       t≈6s  修复工单页：闭环灯栏 + 闭环操作栏（绿色「闭环关单」）+ 旁影分岔 ×1 徽标；
+       t≈17s 分级页：绿灯「闭环已闭·绿灯 / closed_at 2026-12-02 03:44:56」、
+             按钮禁用文案「已走正式边」、绿字「正式降级成立 DG-UI-2-MX5L1IF2 /
+             FP-FORMAL-4da02b74f896」、顶部成功条「分级页只走被选正式边」；
+       t≈13s 出坞贯验页：五页切口顺序表 5 行全部「✓ 含骨签｜✓ 挂 dd06.js」HTTP 200。
+   - 关键帧 8 张 reports/dd06_shot_00_login.png … dd06_shot_07_exit_five_pages.png
+     全部生成（227KB–410KB），其中 _01/_06 已直接读图复核。
+   - 本轮修复的自测可靠性问题：三个轮询谓词误写为
+     `tr[data-dd06="WO-YH18-DD06"]`，而 dd06.js:265 实际写入的是
+     `tr[data-dd06-card="WO-YH18-DD06"]`（与脚本内 fixture_row() 的 locator 一致）；
+     属性不存在导致谓词恒 false（run3 的 3 个 FAIL 全部源于此，产品 DOM 当时已正确，
+     后置 locator 读取均拿到真值）。更正后四个等待分别 polls=2/4/1/6/1 即观测到。
+     另把 3 处未并入 all_ok 的 assert_dom 改为 `all_ok &=`，使顶层布尔覆盖全部 24 条。
+     修复仅涉及证据脚本，未改后端/前端产品代码；py_compile 通过。
+
+7) 收工五页顺序核（任务卡固定顺序：缺陷分级→修复工单→船体测厚→适航放行证→出坞贯验）
+   - reports/dd06_five_pages_check.json / .log（本轮针对最终服务刷新）：
+     all_pass=true、退出码 0；共享 dd06.js HTTP 200 且 7 个标记全 True；
+     五页逐项 HTTP200 + 骨签在 HTML + 挂 /static/js/dd06.js + 挂载点/钩子/分列文案齐备。
+   - 录屏内出坞页「五页 06 切口顺序回读」断言（第 24 条）同样 PASS，
+     五页 marks 均为 `✓ 含骨签｜✓ 挂 dd06.js`。
+
+二、数量与门槛自检
+- P6 检查数 328 ≥ 115；且 328 > 110，已按要求复跑三轮（日志齐备，全 328/328）。
+- 竞速脚本规模 3 轮 × 6 对 = 18 对（与任务指定一致）；test_dd_f06_c 另含 8 对进程内争用。
+- 录屏 DOM 断言 24/24；五页链双重核验全绿；DD06 专项单测 13/13 OK。
+- 强制产物均在 /workspace/reports/ 在位：红/绿日志、三测日志、P6 交表、
+  race 聚合+三轮明细（含旧 run 留存）、影子对账运行记录（库表 dd06_reconcile_runs +
+  报告文案）、录屏 webm×2、关键帧×8、录屏 JSON/日志/控制台、五页核验 JSON/日志。
+- 纪律自检：未提交 git（用户未要求 commit）；未使用 hull_thickness 单点作为修复；
+  灰灯 fail-closed 语义与「灰灯不算过关」文案/测试均在；灯栏与写口栏物理分栏已由
+  cellIndex=1 vs 3 的断言与视频/截图共同钉死。
+
+三、耗时结论
+各强制环节均在秒级~二十秒级完成并留痕；长耗时项仅为首轮无 root 浏览器工具链
+ provisioning（并行 Range 下载 CfT + 用户态解包 Debian 依赖 + 中文字体 + ffmpeg 缓存，
+ 一次性环境成本，已固化为脚本头部运行说明与 README 命令）。本轮证据刷新总机时
+ （11:44 全新建库起至 11:50 本报告）约 6 分钟，其中实际被测脚本运行合计
+ 录屏 ~25s + 五页核 ~2s + 单测 14s + 竞速 7s + P6 三轮历史 39s（另时）。
+
+耗时自检：通过
+
+尾签：drydock-06
+================================================================================

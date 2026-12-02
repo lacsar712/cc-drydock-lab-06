@@ -1,0 +1,48 @@
+[11:44:48] 使用本地 provisioned Chromium：/tmp/chrome/chrome-linux64/chrome
+console.error: Failed to load resource: the server responded with a status of 404 (Not Found)
+[11:44:51] 截图保存 dd06_shot_00_login.png（272214 bytes，try=1）
+[11:44:51] UI 登录成功，落地 /ships
+[11:44:51] ASSERT PASS :: 登录后导航到船名册 :: http://127.0.0.1:12925/ships
+[11:44:53] 分级卡表头：['工单 / 缺陷', '闭环灯栏（只读·灰灯不算过关）', '闭环依赖字段 / 闸键（隔离）', '降级写口栏（独立写口·与灯栏分栏）', '闭环取舍后被选边']
+[11:44:53] ASSERT PASS :: 分级页表头含「闭环灯栏」列 :: ['工单 / 缺陷', '闭环灯栏（只读·灰灯不算过关）', '闭环依赖字段 / 闸键（隔离）', '降级写口栏（独立写口·与灯栏分栏）', '闭环取舍后被选边']
+[11:44:53] ASSERT PASS :: 分级页表头含「降级写口栏」列（灯钮分栏） :: ['工单 / 缺陷', '闭环灯栏（只读·灰灯不算过关）', '闭环依赖字段 / 闸键（隔离）', '降级写口栏（独立写口·与灯栏分栏）', '闭环取舍后被选边']
+[11:44:53] 截图保存 dd06_shot_01_grade_red_columns.png（369349 bytes，try=1）
+[11:44:53] ASSERT PASS :: 夹具卡初始灯态 red（未闭环） :: attr=red label=工单未闭环·红灯
+[11:44:53] ASSERT PASS :: 夹具卡同一行存在独立降级写钮 :: 
+[11:44:53] ASSERT PASS :: 灯栏与钮栏是不同表格列（分栏隔离） :: light_cell=1 action=3
+[11:44:53] ASSERT PASS :: 骨签在分级页可见且字面量正确 :: drydock-06-工单未闭环禁降级闸
+[11:44:53] ASSERT PASS :: 分级页对账条可见且互斥一致 :: 影子对账-06（run_key=影子对账-06）｜结果：互斥一致｜ok=true｜运行#2
+正式集合 0 行 ｜ 旁路指纹 0 轨 ｜ 假绿闸键 0 个 ｜ 指纹交集 [] ｜ 可放行互盖 [] ｜ 账册/指纹双轨缺配 0
+console.error: Failed to load resource: the server responded with a status of 409 (Conflict)
+[11:44:53] WAIT-OK [降级拦截 WO_NOT_CLOSED] polls=2
+[11:44:55] 截图保存 dd06_shot_02_grade_blocked_shadow.png（393876 bytes，try=1）
+[11:44:55] ASSERT PASS :: 点击降级后 UI 显示 WO_NOT_CLOSED 拦截结果 :: 闸口拦截 WO_NOT_CLOSED：工单未闭环禁降级闸拦截：WO-YH18-DD06 闭环依赖未满足（工单未闭环·红灯），降级正式写口已拒，影入适航旁路账册。｜旁影双写 FP-SHADOW-7c60c625782a
+[11:44:55] ASSERT PASS :: 拦截结果携带 FP-SHADOW 旁影指纹 :: 闸口拦截 WO_NOT_CLOSED：工单未闭环禁降级闸拦截：WO-YH18-DD06 闭环依赖未满足（工单未闭环·红灯），降级正式写口已拒，影入适航旁路账册。｜旁影双写 FP-SHADOW-7c60c625782a
+[11:44:55] ASSERT PASS :: 卡片所选边显示旁影分岔标签 :: 旁影分岔 ×1（旁路指纹集）
+[11:44:55] 拦截内联结果：闸口拦截 WO_NOT_CLOSED：工单未闭环禁降级闸拦截：WO-YH18-DD06 闭环依赖未满足（工单未闭环·红灯），降级正式写口已拒，影入适航旁路账册。｜旁影双写 FP-SHADOW-7c60c625782a
+[11:44:56] ASSERT PASS :: 工单页表头含「闭环灯栏」与「闭环操作栏」 :: ['工单 / 缺陷', '闭环灯栏（只读·灰灯不算过关）', '闭环依赖字段 / 闸键（隔离）', '闭环操作栏（关单同事务回刷快照）', '闭环取舍后被选边']
+[11:44:56] ASSERT PASS :: 工单页关单前夹具卡红灯 :: red
+[11:44:56] 截图保存 dd06_shot_03_wo_before_close_red.png（347090 bytes，try=1）
+[11:44:57] WAIT-OK [关单回刷后灯转 green] polls=4
+[11:44:58] 截图保存 dd06_shot_04_wo_closed_green.png（349708 bytes，try=1）
+[11:44:58] ASSERT PASS :: 关单同事务回刷后灯转 green :: after=green
+[11:44:58] ASSERT PASS :: 关单钮变为禁用「已关闭·快照绿灯」 :: 已关闭·快照绿灯
+[11:44:58] ASSERT PASS :: 关单内联结果记录快照回刷绿灯 :: 关单成功：status=已关闭｜closed_at=2026-12-02 03:44:56｜坞检快照同事务回刷绿灯
+[11:45:00] WAIT-OK [回分级页观测绿灯] polls=1
+[11:45:00] ASSERT PASS :: 闭环落定但未走正式边前，降级写口仍可用（只走被选边） :: disabled=False
+[11:45:02] WAIT-OK [闭环后正式降级成立] polls=6
+[11:45:04] 截图保存 dd06_shot_05_grade_formal_selected_edge.png（409670 bytes，try=1）
+[11:45:04] ASSERT PASS :: 闭环后降级 UI 返回「正式降级成立」 :: 正式降级成立：DG-UI-2-MX5L1IF2｜指纹 FP-FORMAL-4da02b74f896｜闭环态 已闭环
+[11:45:04] ASSERT PASS :: 卡片被选边显示正式边标签 + FP-FORMAL 指纹 :: tag=正式边 · 可降级正式集合 fp=FP-FORMAL-4da02b74f896
+[11:45:04] ASSERT PASS :: 降级钮落定后禁用并显示「已走正式边」（分级页只走被选边） :: 已走正式边
+[11:45:04] ASSERT PASS :: 最终对账仍互斥一致且假绿闸键为 0 :: 影子对账-06（run_key=影子对账-06）｜结果：互斥一致｜ok=true｜运行#7
+正式集合 1 行 ｜ 旁路指纹 1 轨 ｜ 假绿闸键 0 个 ｜ 指纹交集 [] ｜ 可放行互盖 [] ｜ 账册/指纹双轨缺配 0
+[11:45:06] 截图保存 dd06_shot_06_cert_ledger_recon.png（268122 bytes，try=1）
+[11:45:06] ASSERT PASS :: 适航页旁路账册有双写留痕行 :: rows=1
+[11:45:06] ASSERT PASS :: 适航页对账条互斥一致 :: 影子对账-06（run_key=影子对账-06）｜结果：互斥一致｜ok=true｜运行#8
+正式集合 1 行 ｜ 旁路指纹 1 轨 ｜ 假绿闸键 0 个 ｜ 指纹交集 [] ｜ 可放行互盖 [] ｜ 账册/指纹双轨缺配 0
+[11:45:07] WAIT-OK [出坞页五页顺序回读全部 ok=1] polls=1
+[11:45:08] 截图保存 dd06_shot_07_exit_five_pages.png（227496 bytes，try=1）
+[11:45:08] ASSERT PASS :: 出坞页五页顺序回读全部含骨签+dd06.js :: ["✓ 含骨签｜✓ 挂 dd06.js", "✓ 含骨签｜✓ 挂 dd06.js", "✓ 含骨签｜✓ 挂 dd06.js", "✓ 含骨签｜✓ 挂 dd06.js", "✓ 含骨签｜✓ 挂 dd06.js"]
+[11:45:08] 录屏临时文件：/workspace/reports/dd06_screen_recording/page@386e90378a0513a8b6b872aa66a8ab96.webm
+[11:45:09] 录屏已保存：/workspace/reports/dd06_screen_06_灯钮分栏与闭环被选边.webm (5949487 bytes)

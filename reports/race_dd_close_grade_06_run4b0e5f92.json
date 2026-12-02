@@ -1,0 +1,43 @@
+{
+  "race_key": "race_dd_close_grade_06",
+  "bone_signature": "drydock-06-工单未闭环禁降级闸",
+  "run_id": "4b0e5f92",
+  "base_url": "http://127.0.0.1:12925",
+  "rounds": [
+    {
+      "round": 1,
+      "invariant_pass": true,
+      "counts": {
+        "formal": 4,
+        "shadow_blocked": 2,
+        "pairs": 6
+      },
+      "reconcile_result": "互斥一致",
+      "violations": []
+    },
+    {
+      "round": 2,
+      "invariant_pass": true,
+      "counts": {
+        "formal": 0,
+        "shadow_blocked": 6,
+        "pairs": 6
+      },
+      "reconcile_result": "互斥一致",
+      "violations": []
+    },
+    {
+      "round": 3,
+      "invariant_pass": true,
+      "counts": {
+        "formal": 2,
+        "shadow_blocked": 4,
+        "pairs": 6
+      },
+      "reconcile_result": "互斥一致",
+      "violations": []
+    }
+  ],
+  "pairs_per_round": 6,
+  "all_invariant_pass": true
+}
