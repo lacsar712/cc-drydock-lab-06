@@ -1,0 +1,28 @@
+name: drydock-lab
+services:
+  drydock:
+    build: ./backend
+    container_name: cc-drydock-lab-drydock-06
+    ports: ["12925:12920"]
+    volumes:
+      - drydock_sqlite:/data
+      - ./frontend:/app/frontend:ro
+    environment:
+      数据目录: /data
+      端口: "12920"
+      PYTHONPATH: /app/backend
+      DRYDOCK_FRONTEND: /app/frontend
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:12920/login', timeout=5)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+volumes:
+  drydock_sqlite:

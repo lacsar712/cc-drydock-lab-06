@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>坞检台 · 扣留匣</title>
+  <link rel="stylesheet" href="/static/css/drydock.css" />
+</head>
+<body class="app-shell">
+  <aside id="rail-nav" class="rail steel-blue"></aside>
+  <div class="main-col">
+    <header class="top-bar">
+      <h1>扣留匣</h1>
+      <p class="page-desc">证书与报告扣留</p>
+      <p id="session-banner" class="session-banner">加载会话…</p>
+    </header>
+    <div id="flash-bar" class="flash-bar hidden"></div>
+    <section class="panel">
+      <h2>当前数据</h2>
+      <div id="data-table" class="table-host"></div>
+    </section>
+    <section class="panel">
+      <h2>业务操作</h2>
+      <form id="action-form" class="action-form" data-write-only>
+        <div id="form-fields"></div>
+        <button type="submit" data-write-only>提交</button>
+      </form>
+    </section>
+    <section class="panel panel-secondary">
+      <h2>链路说明</h2>
+      <p class="chain-note">主链：船名册 → 进坞申请 → 船体测厚 → 缺陷分级 → 修复工单 → 适航放行证 → 扣留匣 → 出坞贯验</p>
+      <p class="chain-note">本页路径：<code>/detention-vault</code></p>
+    </section>
+  </div>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/pages/detention_vault.js"></script>
+</body>
+</html>
